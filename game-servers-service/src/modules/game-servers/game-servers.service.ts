@@ -114,6 +114,7 @@ export class GameServersService implements OnModuleInit, OnModuleDestroy {
   async spawnServer(
     matchId: string,
     gameType: string,
+    scoreEncryptionKey?: string,
   ): Promise<SpawnGameServerResult> {
     const targetImage = this.resolveGameImage(gameType);
     if (!targetImage || !targetImage.trim()) {
@@ -184,6 +185,8 @@ export class GameServersService implements OnModuleInit, OnModuleDestroy {
           'SCORE_CALLBACK_URL=https://skillify-gaming-plattform.vercel.app/api/v1/tournaments/submitMultiplayerScore',
           '-e',
           'SETTLEMENT_WEBHOOK=https://skillify-gaming-plattform.vercel.app/api/v1/tournaments/submitMultiplayerScore',
+          '-e',
+          `SCORE_ENCRYPTION_KEY=${scoreEncryptionKey || process.env.SCORE_ENCRYPTION_KEY || 'SkWin_ScoreEnc_9f4B2kL8mQ1xR7pZ'}`,
           targetImage,
         ]);
 

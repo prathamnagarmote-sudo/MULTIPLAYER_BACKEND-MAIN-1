@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsString, MinLength } from 'class-validator';
+import { IsOptional, IsString, MinLength } from 'class-validator';
 
 export class SpawnGameServerDto {
   @ApiProperty({
@@ -17,4 +17,13 @@ export class SpawnGameServerDto {
   @IsString()
   @MinLength(1)
   gameType!: string;
+
+  @ApiProperty({
+    description:
+      'Optional score encryption key forwarded to the spawned container',
+    required: false,
+  })
+  @IsOptional()
+  @IsString()
+  SCORE_ENCRYPTION_KEY?: string;
 }

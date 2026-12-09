@@ -74,7 +74,11 @@ export class GameServersController {
       internalAuthHeader,
       `spawn user-agent=${userAgent || 'unknown'}`,
     );
-    return this.gameServersService.spawnServer(body.matchId, body.gameType);
+    return this.gameServersService.spawnServer(
+      body.matchId,
+      body.gameType,
+      body.SCORE_ENCRYPTION_KEY,
+    );
   }
 
   @Post('bind-route')
